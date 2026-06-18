@@ -1,0 +1,34 @@
+# V.E.R.O.N.I.C.A. Dependencies
+
+# LLM
+groq>=0.9.0
+
+# MCP server
+mcp[cli]>=1.0.0
+httpx>=0.27.0
+
+# Gmail
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0
+google-api-python-client>=2.126.0
+
+# Outlook (pure requests — no heavy SDK)
+requests>=2.32.0
+
+# Slack
+slack-sdk>=3.27.0
+
+# Telegram (via httpx — no extra SDK)
+# httpx already listed above
+
+# AI drafting
+# groq already listed above
+
+# Config
+python-dotenv>=1.0.1
+
+# LiveKit voice (optional — for voice agent mode)
+# livekit-agents>=0.8.0
+# livekit-plugins-google
+# livekit-plugins-openai
+# livekit-plugins-silero

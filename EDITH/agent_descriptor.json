@@ -1,0 +1,126 @@
+{
+  "agent_id": "edith",
+  "display_name": "E.D.I.T.H.",
+  "full_name": "Even Dead, I'm The Hero",
+  "version": "1.0.0",
+  "status": "active",
+  "description": "Research and OSINT agent. Deep web research, multi-source synthesis, fact-checking, domain intel, WHOIS, IP lookup, DNS, Shodan, vector memory.",
+  "capabilities": [
+    "deep_research",
+    "web_search",
+    "url_scraping",
+    "fact_checking",
+    "document_summary",
+    "whois_lookup",
+    "ip_lookup",
+    "dns_lookup",
+    "shodan_search",
+    "domain_intel",
+    "vector_memory"
+  ],
+  "trigger_keywords": [
+    "research",
+    "investigate",
+    "look into",
+    "find out about",
+    "deep dive",
+    "who owns",
+    "whois",
+    "ip address",
+    "dns",
+    "domain",
+    "shodan",
+    "fact check",
+    "is it true",
+    "verify",
+    "cross-reference",
+    "summarise this",
+    "what does this say",
+    "read this article",
+    "remember this",
+    "recall",
+    "what do you know about",
+    "osint",
+    "recon",
+    "reconnaissance",
+    "scan"
+  ],
+  "tools": [
+    {
+      "name": "deep_research",
+      "description": "Multi-source research report \u2014 Serper + scraping + LLM synthesis"
+    },
+    {
+      "name": "search_and_summarise",
+      "description": "Quick web search + 2-3 sentence summary"
+    },
+    {
+      "name": "scrape_page",
+      "description": "Clean text extraction from any URL (Firecrawl or BeautifulSoup)"
+    },
+    {
+      "name": "fact_check",
+      "description": "Cross-reference claim across multiple sources, return verdict"
+    },
+    {
+      "name": "summarise_document",
+      "description": "TL;DR + key points for any pasted text"
+    },
+    {
+      "name": "whois_lookup",
+      "description": "Domain registration info via WHOIS / RDAP"
+    },
+    {
+      "name": "ip_lookup",
+      "description": "IP geolocation, ISP, ASN"
+    },
+    {
+      "name": "dns_lookup",
+      "description": "DNS A/AAAA/MX/TXT/NS/CNAME records via Google DNS-over-HTTPS"
+    },
+    {
+      "name": "shodan_search",
+      "description": "Internet-exposed device search (requires SHODAN_API_KEY)"
+    },
+    {
+      "name": "domain_intel",
+      "description": "Full domain report: WHOIS + DNS + IP geolocation in one call"
+    },
+    {
+      "name": "remember_intel",
+      "description": "Store research findings in persistent ChromaDB vector memory"
+    },
+    {
+      "name": "recall_intel",
+      "description": "Semantic search across all stored research"
+    },
+    {
+      "name": "memory_status",
+      "description": "Check how many items are in memory"
+    },
+    {
+      "name": "clear_memory",
+      "description": "Wipe all stored intel (requires confirm='YES')"
+    }
+  ],
+  "transport": {
+    "type": "mcp_sse",
+    "host_env": "MCP_HOST",
+    "port_env": "MCP_PORT",
+    "default_url": "http://127.0.0.1:8002/sse"
+  },
+  "roadmap_phases": {
+    "phase_1_search_layer": "COMPLETE \u2014 Serper/DDG search, Firecrawl/BS4 scraping, WHOIS, DNS, IP, Shodan",
+    "phase_2_synthesis": "COMPLETE \u2014 multi-source reports, fact-check, citation tracking, ChromaDB vector memory"
+  },
+  "voice": {
+    "gender": "female",
+    "accent": "American",
+    "tts_voice": "en-US-AriaNeural (edge-tts)",
+    "stt_languages": [
+      "en",
+      "hi"
+    ],
+    "response_language": "en"
+  }
+}

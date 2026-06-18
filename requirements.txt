@@ -1,0 +1,62 @@
+# ============================================================
+# STARK AGENT NETWORK — Master Requirements
+# Install: pip install -r requirements.txt
+# ============================================================
+
+# ── Core LLM (all agents) ────────────────────────────────────
+groq>=0.9.0
+
+# ── J.A.R.V.I.S. Desktop App ─────────────────────────────────
+PyQt6>=6.6.0
+faster-whisper>=1.0.3
+sounddevice>=0.4.7
+numpy<2.0.0
+webrtcvad-wheels>=2.0.10.post1; sys_platform == "win32"
+webrtcvad>=2.0.10;             sys_platform != "win32"
+rapidfuzz>=3.6.1
+edge-tts>=6.1.9
+pyttsx3>=2.90
+pygame>=2.1.0
+pyautogui>=0.9.54
+psutil>=5.9.0
+mss>=9.0.1
+Pillow>=10.4.0
+
+# ── MCP Servers (FRIDAY / VERONICA / EDITH / ULTRON) ─────────
+mcp[cli]>=1.0.0
+httpx>=0.27.0
+python-dotenv>=1.0.1
+
+# ── Web & Search ─────────────────────────────────────────────
+requests>=2.32.3
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+duckduckgo-search>=5.3.0
+
+# ── F.R.I.D.A.Y. specific ────────────────────────────────────
+feedparser>=6.0.11
+yfinance>=0.2.38
+apscheduler>=3.10.4
+
+# ── V.E.R.O.N.I.C.A. specific ────────────────────────────────
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0
+google-api-python-client>=2.126.0
+slack-sdk>=3.27.0
+
+# ── E.D.I.T.H. specific ──────────────────────────────────────
+# Vector memory (optional but recommended)
+chromadb>=0.5.0
+sentence-transformers>=3.0.0
+
+# ── U.L.T.R.O.N. specific ────────────────────────────────────
+# Browser automation (optional)
+# playwright>=1.45.0   # After install: playwright install chromium
+
+# ── LiveKit voice pipeline (sub-agent voice mode) ────────────
+# Uncomment if using voice agents for FRIDAY/VERONICA/EDITH/ULTRON
+# livekit-agents[groq,openai,silero]>=1.5.1
+# livekit-plugins-google>=1.5.1
+
+# ── Utilities ────────────────────────────────────────────────
+huggingface-hub>=0.20.0

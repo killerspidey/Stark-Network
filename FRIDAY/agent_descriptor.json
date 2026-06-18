@@ -1,0 +1,128 @@
+{
+  "agent_id": "friday",
+  "display_name": "F.R.I.D.A.Y.",
+  "full_name": "Fully Responsive Intelligent Digital Assistant for You",
+  "version": "2.0.0",
+  "status": "active",
+  "description": "Daily intel agent. News briefings, weather, live market data, web search, scheduled push delivery.",
+  "capabilities": [
+    "world_news",
+    "finance_news",
+    "weather",
+    "market_data",
+    "stock_price",
+    "web_search",
+    "url_fetch",
+    "scheduled_briefing",
+    "telegram_push"
+  ],
+  "trigger_keywords": [
+    "news",
+    "briefing",
+    "headlines",
+    "what's happening",
+    "latest",
+    "what happened",
+    "weather",
+    "temperature",
+    "forecast",
+    "rain",
+    "market",
+    "stock",
+    "bitcoin",
+    "crypto",
+    "nasdaq",
+    "dow",
+    "friday",
+    "brief me",
+    "catch me up",
+    "morning report",
+    "daily update",
+    "search for",
+    "look up",
+    "find out",
+    "what is"
+  ],
+  "tools": [
+    {
+      "name": "get_world_news",
+      "description": "Parallel async RSS from BBC/NYT/Al Jazeera/Reuters/CNBC, deduped"
+    },
+    {
+      "name": "get_world_finance_news",
+      "description": "Finance headlines from CNBC/Bloomberg/MarketWatch/NYT Business"
+    },
+    {
+      "name": "open_world_monitor",
+      "description": "Deep-link worldmonitor.app with conflicts/weather/outages layers"
+    },
+    {
+      "name": "open_finance_world_monitor",
+      "description": "finance.worldmonitor.app visual dashboard"
+    },
+    {
+      "name": "get_weather",
+      "description": "Current weather for any city. OpenWeatherMap + wttr.in fallback"
+    },
+    {
+      "name": "get_market_data",
+      "description": "S&P 500, Dow, Nasdaq, BTC, ETH, Gold \u2014 live via yfinance"
+    },
+    {
+      "name": "get_stock_price",
+      "description": "Any ticker symbol \u2014 live price + daily change"
+    },
+    {
+      "name": "search_web",
+      "description": "Serper.dev primary, DuckDuckGo free fallback"
+    },
+    {
+      "name": "fetch_url",
+      "description": "Clean article text extraction (BeautifulSoup, strips boilerplate)"
+    },
+    {
+      "name": "schedule_briefing",
+      "description": "APScheduler cron \u2014 daily briefing at HH:MM local time"
+    },
+    {
+      "name": "run_briefing_now",
+      "description": "On-demand full briefing: news + weather + markets"
+    },
+    {
+      "name": "cancel_briefing",
+      "description": "Cancel scheduled daily briefing"
+    },
+    {
+      "name": "briefing_status",
+      "description": "Check if briefing is scheduled and next run time"
+    }
+  ],
+  "transport": {
+    "type": "mcp_sse",
+    "host_env": "MCP_HOST",
+    "port_env": "MCP_PORT",
+    "default_url": "http://127.0.0.1:8000/sse"
+  },
+  "integrations": {
+    "jarvis_handoff": {
+      "description": "JARVIS delegates intel queries to F.R.I.D.A.Y. via this descriptor",
+      "delegation_keywords": "see trigger_keywords above",
+      "response_format": "plain text, spoken-word optimised, no markdown"
+    }
+  },
+  "roadmap_phases": {
+    "phase_1_data_pipes": "COMPLETE \u2014 RSS feeds, weather, market data, web search",
+    "phase_2_summarisation": "COMPLETE \u2014 LLM briefing, dedup, priority by recency",
+    "phase_3_push_delivery": "ACTIVE   \u2014 APScheduler + Telegram push"
+  },
+  "voice": {
+    "gender": "female",
+    "accent": "American",
+    "tts_voice": "shimmer (OpenAI) / en-US-JennyNeural (edge-tts)",
+    "stt_languages": [
+      "en",
+      "hi"
+    ],
+    "response_language": "en"
+  }
+}

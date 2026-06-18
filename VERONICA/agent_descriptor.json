@@ -1,0 +1,183 @@
+{
+  "agent_id": "veronica",
+  "display_name": "V.E.R.O.N.I.C.A.",
+  "full_name": "Versatile Electronic Relay for Operations, Networking, Intelligence, Communications and Automation",
+  "version": "1.0.0",
+  "status": "active",
+  "description": "Comms agent. Reads, drafts, triages, and sends email (Gmail + Outlook), Slack, and Telegram.",
+  "capabilities": [
+    "gmail_read",
+    "gmail_send",
+    "gmail_reply",
+    "gmail_archive",
+    "gmail_search",
+    "outlook_read",
+    "outlook_send",
+    "outlook_reply",
+    "outlook_search",
+    "slack_read",
+    "slack_send",
+    "slack_dm",
+    "telegram_send",
+    "telegram_read",
+    "ai_drafting",
+    "inbox_triage",
+    "reply_suggestion",
+    "thread_summary",
+    "follow_up"
+  ],
+  "trigger_keywords": [
+    "email",
+    "inbox",
+    "mail",
+    "message",
+    "unread",
+    "check my email",
+    "any emails",
+    "new messages",
+    "send an email",
+    "reply to",
+    "slack",
+    "channel",
+    "dm",
+    "direct message",
+    "telegram",
+    "draft",
+    "compose",
+    "write a message",
+    "triage",
+    "follow up",
+    "follow-up",
+    "remind",
+    "summarise thread",
+    "outlook",
+    "gmail",
+    "work email",
+    "personal email"
+  ],
+  "tools": [
+    {
+      "name": "get_unread_count",
+      "description": "Count unread Gmail emails"
+    },
+    {
+      "name": "read_inbox",
+      "description": "Gmail inbox \u2014 unread or recent"
+    },
+    {
+      "name": "read_email",
+      "description": "Full email by ID"
+    },
+    {
+      "name": "send_email",
+      "description": "Send Gmail"
+    },
+    {
+      "name": "reply_email",
+      "description": "Reply to Gmail thread"
+    },
+    {
+      "name": "archive_email",
+      "description": "Archive Gmail message"
+    },
+    {
+      "name": "mark_email_read",
+      "description": "Mark Gmail message as read"
+    },
+    {
+      "name": "search_email",
+      "description": "Gmail search (full syntax)"
+    },
+    {
+      "name": "read_outlook_inbox",
+      "description": "Outlook inbox"
+    },
+    {
+      "name": "send_outlook_email",
+      "description": "Send via Outlook/Graph API"
+    },
+    {
+      "name": "reply_outlook_email",
+      "description": "Reply to Outlook email"
+    },
+    {
+      "name": "search_outlook",
+      "description": "Search Outlook messages"
+    },
+    {
+      "name": "list_slack_channels",
+      "description": "List Slack channels"
+    },
+    {
+      "name": "read_slack_messages",
+      "description": "Recent channel messages"
+    },
+    {
+      "name": "send_slack_message",
+      "description": "Post to Slack channel"
+    },
+    {
+      "name": "send_slack_dm",
+      "description": "Slack direct message"
+    },
+    {
+      "name": "get_slack_unreads",
+      "description": "Channels with unread messages"
+    },
+    {
+      "name": "send_telegram",
+      "description": "Send Telegram message"
+    },
+    {
+      "name": "get_telegram_messages",
+      "description": "Recent Telegram messages"
+    },
+    {
+      "name": "draft_message",
+      "description": "AI tone-aware message drafter"
+    },
+    {
+      "name": "triage_inbox",
+      "description": "AI inbox prioritisation"
+    },
+    {
+      "name": "suggest_reply",
+      "description": "AI reply suggestion for email"
+    },
+    {
+      "name": "summarise_thread",
+      "description": "Summarise email thread"
+    },
+    {
+      "name": "follow_up_reminder",
+      "description": "Draft follow-up for unanswered email"
+    }
+  ],
+  "transport": {
+    "type": "mcp_sse",
+    "host_env": "MCP_HOST",
+    "port_env": "MCP_PORT",
+    "default_url": "http://127.0.0.1:8001/sse"
+  },
+  "auth_required": {
+    "gmail": "OAuth 2.0 \u2014 run: python -m veronica.oauth.gmail_setup",
+    "outlook": "OAuth 2.0 \u2014 run: python -m veronica.oauth.outlook_setup",
+    "slack": "Bot Token \u2014 set SLACK_BOT_TOKEN in .env",
+    "telegram": "Bot Token \u2014 set TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID in .env"
+  },
+  "confirm_before_send": true,
+  "roadmap_phases": {
+    "phase_1_integrations": "COMPLETE \u2014 Gmail, Outlook, Slack, Telegram",
+    "phase_2_ai_drafting": "COMPLETE \u2014 draft, triage, suggest_reply, summarise_thread, follow_up"
+  },
+  "voice": {
+    "gender": "female",
+    "accent": "American",
+    "tts_voice": "nova (OpenAI) / en-US-AriaNeural (edge-tts)",
+    "stt_languages": [
+      "en",
+      "hi"
+    ],
+    "response_language": "en"
+  }
+}

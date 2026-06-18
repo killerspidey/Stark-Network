@@ -1,0 +1,63 @@
+{
+  "agent_id": "ultron",
+  "display_name": "U.L.T.R.O.N.",
+  "full_name": "Unified Logistics & Tactical Response Operating Network",
+  "version": "1.1.0",
+  "status": "active",
+  "description": "Security and automation agent. Runs scripts, automates browsers, monitors logs, scans ports, audits permissions, schedules tasks. Roadmap: Phase 3 Security + Automation.",
+
+  "voice": {
+    "gender": "male",
+    "accent": "American",
+    "tts_voice": "onyx (OpenAI) — deep American male",
+    "stt_languages": ["en", "hi"],
+    "response_language": "en"
+  },
+
+  "capabilities": [
+    "shell_execution", "script_execution", "browser_automation",
+    "process_management", "log_monitoring", "port_scanning",
+    "permission_audit", "task_scheduling", "report_generation",
+    "data_analysis", "security_monitoring"
+  ],
+
+  "trigger_keywords": [
+    "run", "execute", "script", "terminal", "command", "shell",
+    "browser", "open url", "click", "screenshot", "automate",
+    "process", "kill", "what's running", "cpu", "memory",
+    "logs", "monitor", "scan", "port", "open ports",
+    "permissions", "secure", "audit", "vulnerable",
+    "schedule", "scheduled tasks", "report", "analyse",
+    "ultron", "security"
+  ],
+
+  "tools": [
+    { "name": "run_shell",             "description": "Execute shell commands — safety-gated, destructive commands blocked" },
+    { "name": "run_script",            "description": "Execute Python, bash, or PowerShell scripts" },
+    { "name": "browser_action",        "description": "Playwright browser automation — open/click/type/screenshot/get_text" },
+    { "name": "list_processes",        "description": "Running processes sorted by CPU/memory/name" },
+    { "name": "kill_process",          "description": "Terminate process by name or PID — system-critical processes protected" },
+    { "name": "monitor_logs",          "description": "Scan log files for errors/anomalies — AI analysis when no pattern given" },
+    { "name": "scan_ports",            "description": "Async TCP port scan — no nmap required, pure Python" },
+    { "name": "check_permissions",     "description": "File/directory permission audit — flags world-writable, SUID, exposed secrets" },
+    { "name": "schedule_task",         "description": "Schedule a shell command via APScheduler" },
+    { "name": "list_scheduled_tasks",  "description": "Show all scheduled tasks" },
+    { "name": "compose_report",        "description": "AI-generated structured security/automation report" },
+    { "name": "analyse",               "description": "AI analysis of logs, data, or any text" }
+  ],
+
+  "transport": {
+    "type": "mcp_sse",
+    "host_env": "MCP_HOST",
+    "port_env": "MCP_PORT",
+    "default_url": "http://127.0.0.1:8003/sse"
+  },
+
+  "roadmap_phase": "Phase 3 — Security + Automation",
+
+  "optional_dependencies": {
+    "playwright": "Browser automation — pip install playwright && playwright install chromium",
+    "apscheduler": "Task scheduling — pip install apscheduler",
+    "psutil": "Process management — pip install psutil"
+  }
+}
