@@ -100,7 +100,7 @@ async def _generate_morning_briefing() -> str:
                     pass
             return ", ".join(out)
 
-        loop = asyncio.get_event_loop()
+        loop = asyncio.new_event_loop()
         mkt  = await loop.run_in_executor(None, _mkt)
         if mkt:
             parts.append(f"Markets: {mkt}.")

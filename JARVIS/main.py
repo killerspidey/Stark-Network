@@ -111,7 +111,7 @@ def main():
     print("  ⚙️  Initialising memory system...")
     from src.utils.memory import Memory
     memory = Memory()
-    print(f"  ✓  Memory DB at: {memory.db_path}")
+    print(f"  ✓  {memory.status()}")
 
     # ── 4. Build reply engine ───────────────────────────────────
     print("  ⚙️  Loading reply engine...")

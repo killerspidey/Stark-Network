@@ -1,3 +1,13 @@
+try:
+    from livekit.agents import JobContext, WorkerOptions, cli
+    from livekit.agents.voice import Agent, AgentSession
+    from livekit.agents.llm import mcp
+    from livekit.plugins import openai as lk_openai, silero
+    from livekit.plugins import groq as lk_groq
+    _LIVEKIT_AVAILABLE = True
+except ImportError:
+    _LIVEKIT_AVAILABLE = False
+
 """
 V.E.R.O.N.I.C.A. — Voice Agent  v1.1
 Versatile Electronic Relay for Operations, Networking,
@@ -12,11 +22,6 @@ Run: python server.py (MCP on :8001) + uv run agent_veronica.py dev
 import os
 import logging
 from dotenv import load_dotenv
-from livekit.agents import JobContext, WorkerOptions, cli
-from livekit.agents.voice import Agent, AgentSession
-from livekit.agents.llm import mcp
-from livekit.plugins import openai as lk_openai, silero
-from livekit.plugins import groq as lk_groq
 
 load_dotenv()
 
@@ -85,53 +90,45 @@ Read out Action Required items only.
 
 
 def _mcp_url() -> str:
-    from veronica.config import config
-    url = config.mcp_url
-    logger.info("VERONICA MCP: %s", url)
-    return url
+        from veronica.config import config
+        url = config.mcp_url
+        logger.info("VERONICA MCP: %s", url)
+        return url
 
 
 def _build_stt():
-    if STT_PROVIDER == "whisper":
-        return lk_openai.STT(model="whisper-1", language=None)  # None = auto-detect (en + hi)
-    elif STT_PROVIDER == "sarvam":
-        try:
-            from livekit.plugins import sarvam
-            return sarvam.STT(language="unknown", model="saaras:v3",
-                              mode="transcribe", flush_signal=True, sample_rate=16000)
-        except ImportError:
-            return lk_openai.STT(model="whisper-1")
-    raise ValueError(f"Unknown STT_PROVIDER: {STT_PROVIDER!r}")
+        if STT_PROVIDER == "whisper":
+            return lk_openai.STT(model="whisper-1", language=None)  # None = auto-detect (en + hi)
+        elif STT_PROVIDER == "sarvam":
+                return sarvam.STT(language="unknown", model="saaras:v3",
+                                  mode="transcribe", flush_signal=True, sample_rate=16000)
+                return lk_openai.STT(model="whisper-1")
+        raise ValueError(f"Unknown STT_PROVIDER: {STT_PROVIDER!r}")
 
 
 def _build_llm():
-    if LLM_PROVIDER == "groq":
-        logger.info("LLM → Groq (%s)", GROQ_LLM_MODEL)
-        return lk_groq.LLM(model=GROQ_LLM_MODEL)
-    elif LLM_PROVIDER == "openai":
-        return lk_openai.LLM(model="gpt-4o")
-    elif LLM_PROVIDER == "gemini":
-        try:
-            from livekit.plugins import google as lk_google
-            return lk_google.LLM(model="gemini-2.5-flash",
-                                  api_key=os.getenv("GOOGLE_API_KEY"))
-        except ImportError:
-            logger.warning("livekit-plugins-google not installed, falling back to Groq")
+        if LLM_PROVIDER == "groq":
+            logger.info("LLM → Groq (%s)", GROQ_LLM_MODEL)
             return lk_groq.LLM(model=GROQ_LLM_MODEL)
-    raise ValueError(f"Unknown LLM_PROVIDER: {LLM_PROVIDER!r}")
+        elif LLM_PROVIDER == "openai":
+            return lk_openai.LLM(model="gpt-4o")
+        elif LLM_PROVIDER == "gemini":
+                return lk_google.LLM(model="gemini-2.5-flash",
+                                      api_key=os.getenv("GOOGLE_API_KEY"))
+                logger.warning("livekit-plugins-google not installed, falling back to Groq")
+                return lk_groq.LLM(model=GROQ_LLM_MODEL)
+        raise ValueError(f"Unknown LLM_PROVIDER: {LLM_PROVIDER!r}")
 
 
 def _build_tts():
-    if TTS_PROVIDER == "openai":
-        return lk_openai.TTS(model="tts-1", voice="nova", speed=1.1)
-    elif TTS_PROVIDER == "sarvam":
-        try:
-            from livekit.plugins import sarvam
+        if TTS_PROVIDER == "openai":
+            return lk_openai.TTS(model="tts-1", voice="nova", speed=1.1)
+        elif TTS_PROVIDER == "sarvam":
+
             return sarvam.TTS(target_language_code="en-IN",
                               model="bulbul:v3", speaker="rahul", pace=1.1)
-        except ImportError:
             return lk_openai.TTS(model="tts-1", voice="nova", speed=1.1)
-    raise ValueError(f"Unknown TTS_PROVIDER: {TTS_PROVIDER!r}")
+raise ValueError(f"Unknown TTS_PROVIDER: {TTS_PROVIDER!r}")
 
 
 class VeronicaAgent(Agent):
@@ -171,7 +168,14 @@ async def entrypoint(ctx: JobContext):
     )
 
 
+def _require_livekit():
+        print("\n  [ERROR] livekit-agents not installed.")
+        print("  Install: pip install livekit-agents[groq,openai,silero]")
+        print("  Note: server.py runs without livekit — voice agent is optional.\n")
+        raise SystemExit(1)
+
 def main():
+    _require_livekit()
     cli.run_app(WorkerOptions(entrypoint_fnc=entrypoint))
 
 

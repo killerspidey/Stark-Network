@@ -1,3 +1,10 @@
+import sys
+from pathlib import Path as _Path
+# Ensure this agent's package is importable when spawned from network root
+_HERE = _Path(__file__).parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
+
 """
 E.D.I.T.H. MCP Server
 Even Dead, I'm The Hero — Research + OSINT Agent

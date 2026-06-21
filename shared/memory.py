@@ -30,7 +30,16 @@ class RAGMemory:
     SUMMARY_EVERY_N_TURNS = 5   # Summarise conversation every N turns
 
     def __init__(self, data_dir: str | None = None):
-        from shared.config import get_config
+        try:
+            from shared.config import get_config
+        except ImportError:
+            # Fallback: compute path manually
+            import sys
+            from pathlib import Path as _P
+            _net = _P(__file__).parent.parent
+            if str(_net) not in sys.path:
+                sys.path.insert(0, str(_net))
+            from shared.config import get_config
         cfg = get_config()
         self._dir  = Path(data_dir or cfg.data_dir)
         self._vdir = Path(cfg.vector_db_path)
@@ -124,7 +133,10 @@ class RAGMemory:
             return
 
         try:
-            from shared.llm import call_fast
+            try:
+                from shared.llm import call_fast
+            except ImportError:
+                return  # Skip summarisation if llm unavailable
             conv_text = "\n".join(
                 f"{m['role'].upper()}: {m['content'][:200]}"
                 for m in recent

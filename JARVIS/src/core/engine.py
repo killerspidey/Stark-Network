@@ -37,7 +37,7 @@ def _get_bus():
     with _bus_lock:
         if _bus is None:
             try:
-                # Add network root to path
+                # Add STARK_NETWORK/ root so 'shared' package is importable
                 import sys
                 from pathlib import Path
                 net_root = Path(__file__).parent.parent.parent.parent
@@ -101,14 +101,23 @@ class ReplyEngine:
         """
         Try to delegate query to a sub-agent via the agent bus.
         Returns response string or None if handled locally.
-        Runs the async bus in a thread to keep the engine synchronous.
+        Runs the async bus in a new event loop to keep the engine synchronous.
         """
         try:
-            # Run async dispatch in a new event loop (we're in a sync context)
             loop = asyncio.new_event_loop()
-            result = loop.run_until_complete(self._bus.dispatch(query))
-            loop.close()
-            return result
+            asyncio.set_event_loop(loop)
+            try:
+                result = loop.run_until_complete(self._bus.dispatch(query))
+            finally:
+                loop.close()
+                asyncio.set_event_loop(None)
+
+            # Explicitly return None if bus said "handle locally"
+            if result is None:
+                return None
+            if isinstance(result, str) and result.strip():
+                return result
+            return None
         except Exception as e:
             debug_log(f"Agent bus dispatch failed: {e}", "engine")
             return None

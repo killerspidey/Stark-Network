@@ -1,3 +1,13 @@
+try:
+    from livekit.agents import JobContext, WorkerOptions, cli
+    from livekit.agents.voice import Agent, AgentSession
+    from livekit.agents.llm import mcp
+    from livekit.plugins import openai as lk_openai, sarvam, silero
+    from livekit.plugins import groq as lk_groq
+    _LIVEKIT_AVAILABLE = True
+except ImportError:
+    _LIVEKIT_AVAILABLE = False
+
 """
 F.R.I.D.A.Y. — Voice Agent  v2.1
 Fully Responsive Intelligent Digital Assistant for You
@@ -14,11 +24,6 @@ Run:
 import os
 import logging
 from dotenv import load_dotenv
-from livekit.agents import JobContext, WorkerOptions, cli
-from livekit.agents.voice import Agent, AgentSession
-from livekit.agents.llm import mcp
-from livekit.plugins import openai as lk_openai, sarvam, silero
-from livekit.plugins import groq as lk_groq
 
 load_dotenv()
 
@@ -108,40 +113,38 @@ Behavior: Call run_briefing_now(). Speak the result.
 
 
 def _mcp_url() -> str:
-    from friday.config import config
-    url = config.mcp_server_url
-    logger.info("MCP Server URL: %s", url)
-    return url
+        from friday.config import config
+        url = config.mcp_server_url
+        logger.info("MCP Server URL: %s", url)
+        return url
 
 
 def _build_stt():
-    if STT_PROVIDER == "sarvam":
-        logger.info("STT → Sarvam Saaras v3")
-        return sarvam.STT(language="unknown", model="saaras:v3",
-                          mode="transcribe", flush_signal=True, sample_rate=16000)
-    elif STT_PROVIDER == "whisper":
-        logger.info("STT → OpenAI Whisper")
-        return lk_openai.STT(model="whisper-1")
-    raise ValueError(f"Unknown STT_PROVIDER: {STT_PROVIDER!r}")
+        if STT_PROVIDER == "sarvam":
+            logger.info("STT → Sarvam Saaras v3")
+            return sarvam.STT(language="unknown", model="saaras:v3",
+                              mode="transcribe", flush_signal=True, sample_rate=16000)
+        elif STT_PROVIDER == "whisper":
+            logger.info("STT → OpenAI Whisper")
+            return lk_openai.STT(model="whisper-1")
+        raise ValueError(f"Unknown STT_PROVIDER: {STT_PROVIDER!r}")
 
 
 def _build_llm():
-    if LLM_PROVIDER == "groq":
-        logger.info("LLM → Groq (%s)", GROQ_LLM_MODEL)
-        return lk_groq.LLM(model=GROQ_LLM_MODEL)
-    elif LLM_PROVIDER == "openai":
-        logger.info("LLM → OpenAI (%s)", OPENAI_LLM_MODEL)
-        return lk_openai.LLM(model=OPENAI_LLM_MODEL)
-    elif LLM_PROVIDER == "gemini":
-        logger.info("LLM → Gemini 2.5 Flash")
-        try:
-            from livekit.plugins import google as lk_google
+        if LLM_PROVIDER == "groq":
+            logger.info("LLM → Groq (%s)", GROQ_LLM_MODEL)
+            return lk_groq.LLM(model=GROQ_LLM_MODEL)
+        elif LLM_PROVIDER == "openai":
+            logger.info("LLM → OpenAI (%s)", OPENAI_LLM_MODEL)
+            return lk_openai.LLM(model=OPENAI_LLM_MODEL)
+        elif LLM_PROVIDER == "gemini":
+            logger.info("LLM → Gemini 2.5 Flash")
+
             return lk_google.LLM(model="gemini-2.5-flash",
                                   api_key=os.getenv("GOOGLE_API_KEY"))
-        except ImportError:
             logger.warning("livekit-plugins-google not installed, falling back to Groq")
             return lk_groq.LLM(model=GROQ_LLM_MODEL)
-    raise ValueError(f"Unknown LLM_PROVIDER: {LLM_PROVIDER!r}")
+raise ValueError(f"Unknown LLM_PROVIDER: {LLM_PROVIDER!r}")
 
 
 def _build_tts():
@@ -201,7 +204,14 @@ async def entrypoint(ctx: JobContext):
     )
 
 
+def _require_livekit():
+        print("\n  [ERROR] livekit-agents not installed.")
+        print("  Install: pip install livekit-agents[groq,openai,silero]")
+        print("  Note: server.py runs without livekit — voice agent is optional.\n")
+        raise SystemExit(1)
+
 def main():
+    _require_livekit()
     cli.run_app(WorkerOptions(entrypoint_fnc=entrypoint))
 
 

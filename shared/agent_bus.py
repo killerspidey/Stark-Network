@@ -1,23 +1,6 @@
 """
 Stark Network — Agent Bus
 JARVIS's brain for routing queries to sub-agents.
-
-Three responsibilities:
-1. Start/stop sub-agent MCP servers as subprocesses
-2. Route queries via LLM-based intent classification (not keyword matching)
-3. Call sub-agent tools over HTTP and return results
-
-Architecture:
-    User query
-        │
-        ▼
-    classify_intent()         ← Groq fast model, decides which agent(s)
-        │
-        ▼
-    dispatch()                ← Calls sub-agent MCP server over HTTP
-        │
-        ▼
-    Result injected into JARVIS's reply engine
 """
 from __future__ import annotations
 import os
@@ -30,14 +13,14 @@ import time
 import httpx
 from pathlib import Path
 from typing import Optional
+
+# Robust shared import — works whether called from network root or JARVIS/
+_NET_ROOT = Path(__file__).parent.parent
+if str(_NET_ROOT) not in sys.path:
+    sys.path.insert(0, str(_NET_ROOT))
+
 from shared.config import get_config
 from shared import llm as LLM
-
-# Network root (where FRIDAY/, VERONICA/, EDITH/, ULTRON/ live)
-_NET_ROOT = Path(__file__).parent.parent
-
-
-# ── Sub-agent process registry ────────────────────────────────────────────────
 
 class AgentProcess:
     """Manages a single sub-agent MCP server subprocess."""
@@ -84,39 +67,53 @@ class AgentProcess:
             self.healthy = False
 
     def _ping_sync(self) -> bool:
+        """Ping the FastMCP SSE endpoint to check if server is alive."""
         try:
             import urllib.request
-            urllib.request.urlopen(f"{self.url}/health", timeout=0.5)
+            # FastMCP exposes /sse as its primary endpoint
+            urllib.request.urlopen(f"{self.url}/sse", timeout=0.8)
             return True
         except Exception:
             try:
-                # FastMCP doesn't always expose /health — try the SSE endpoint
-                urllib.request.urlopen(f"{self.url}/", timeout=0.5)
+                urllib.request.urlopen(f"{self.url}/", timeout=0.8)
                 return True
             except Exception:
                 return False
 
     async def ping(self) -> bool:
-        try:
-            async with httpx.AsyncClient(timeout=1.0) as client:
-                await client.get(f"{self.url}/")
-                self.healthy = True
-                return True
-        except Exception:
-            self.healthy = False
-            return False
+        """Async ping — tries /sse then / (FastMCP primary endpoint is /sse)."""
+        for endpoint in ["/sse", "/"]:
+            try:
+                async with httpx.AsyncClient(timeout=1.5) as client:
+                    await client.get(f"{self.url}{endpoint}")
+                    self.healthy = True
+                    return True
+            except Exception:
+                pass
+        self.healthy = False
+        return False
 
     async def call_tool(self, tool: str, args: dict) -> str:
-        """Call a tool on this agent's MCP server."""
+        """
+        Call a tool on this agent's FastMCP server.
+        FastMCP HTTP API: POST /call_tool  body: {"name": tool_name, "arguments": {...}}
+        """
         try:
             async with httpx.AsyncClient(timeout=30) as client:
                 resp = await client.post(
-                    f"{self.url}/tools/{tool}",
-                    json={"arguments": args},
+                    f"{self.url}/call_tool",
+                    json={"name": tool, "arguments": args},
                 )
                 if resp.status_code == 200:
                     data = resp.json()
-                    # FastMCP response formats vary — handle both
+                    if isinstance(data, list):
+                        # FastMCP returns list of content blocks
+                        texts = [
+                            block.get("text", "")
+                            for block in data
+                            if isinstance(block, dict) and block.get("type") == "text"
+                        ]
+                        return "\n".join(texts) if texts else str(data)
                     if isinstance(data, dict):
                         return (data.get("result") or
                                 data.get("content") or

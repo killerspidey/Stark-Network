@@ -46,7 +46,7 @@ async def _yf_fetch(symbols: list[str]) -> list[dict]:
         except ImportError:
             return []
 
-    loop = asyncio.get_event_loop()
+    loop = asyncio.new_event_loop()
     return await loop.run_in_executor(None, _sync_fetch)
 
 

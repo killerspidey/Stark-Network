@@ -1,3 +1,10 @@
+import sys
+from pathlib import Path as _Path
+# Ensure this agent's package is importable when spawned from network root
+_HERE = _Path(__file__).parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
+
 """
 V.E.R.O.N.I.C.A. MCP Server
 Runs on port 8001 (F.R.I.D.A.Y. uses 8000).
